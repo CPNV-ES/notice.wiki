@@ -1,4 +1,32 @@
-# Development environment configuration
+# 002 Development environment configuration
+
+## IDEs
+
+- VSCode
+- Intelij Webstorm
+- Reactide
+
+### VSCode
+
+VSCode is a mature project that is easy to setup and highly extensible. It can include any language server and has built-in support for Javascript and React.
+
+VSCode is open source.
+
+### Intelij Webstorm 
+
+Intelij Webstorm provide built-in support for React, HTML and CSS highlighting.
+
+They are not open source.
+
+### Reactide
+
+We choose to not use Reactide as no new releases where made since 2019. Furthermore the github repo only has 265 commits in total and isn't maintained anymore.
+
+It is also free and open source.
+
+## Choice
+
+We choose VSCode as it provides all the features that we need and provides the bigest extension marketplace. It has a big community and is battle tested (~ 75'000 commits).
 
 ## VS Code plugins
 - [Document This](https://marketplace.visualstudio.com/items?itemName=oouo-diogo-perdigao.docthis)
@@ -9,25 +37,34 @@
 - [Drawio](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
 
 ## Other tools
-- jsdoc
-- [draw.io](draw.io)
-- [sequencediagram](https://sequencediagram.org/)
-- npm
+- [draw.io](draw.io) (class and flow diagrams)
+- [sequencediagram](https://sequencediagram.org/) (sequence diagram)
+- jsdoc (generate documentation)
+- npm (node and javascript dependency manager)
+- git 
+- gitflow
 
 ## Browser
 - Profiler
-- React Devtools
+- Inspector (Firefox, Chrome)
 - (Redux Devtools)
+- React Devtools
 
-# Framework choice
+A javascript debug config example is provided in the repository as a launch.json file.
+
+# 004 Framework choice
 
 The following frameworks were considered :
 
 - React
 - Vue
 - Angular
+- Ember
+- Backbone
 
 Our choice was mainly based on the new hooks API that React ships with. The Hooks API allows to share state logique between components more easily.
+
+Our choice was also based on the fact that React provides an hybrid mobile framework that would allow us to share code between platforms.
 
 [More details](https://reactjs.org/docs/hooks-intro.html#motivation)
 
@@ -53,7 +90,7 @@ We decided to go to i18next given its popularity, its plugin for detecting the u
 
 - (Redux)
 
-# App template choice
+# 005 App template choice
 
 Our choice was mainly based on 3 criteria :
 
@@ -66,6 +103,9 @@ We found the following UI frameworks :
 - [https://www.npmjs.com/package/react-bootstrap](react-bootstrap)
 - [https://www.npmjs.com/package/@material-ui/core](material-ui)
 
-We decided the best way to choose a template was to merge multiple templates together from the [MaterialUi website](https://material-ui.com/getting-started/templates).
+## Templates
+
+- [login](https://colorlib.com/wp/template/login-form-09/)
+- [application](https://colorlib.com/wp/template/echo/)
 
 We will use the [create-snowpack-app](https://github.com/snowpackjs/snowpack/tree/main/create-snowpack-app/app-template-react) template to generate the base file structure and we will then merge the different MaterialUI templates into the project.
