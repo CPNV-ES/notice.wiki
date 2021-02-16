@@ -107,7 +107,7 @@ We found the following UI frameworks :
 - [login](https://colorlib.com/wp/template/login-form-09/)
 - [application](https://colorlib.com/wp/template/echo/)
 
-We will use the [create-react-app](https://reactjs.org/docs/create-a-new-react-app.html) template to generate the base file structure and we will then merge the different MaterialUI templates into the project.
+We will use the [create-react-app](https://reactjs.org/docs/create-a-new-react-app.html) template to generate the base file structure and we will then redo the template pages using the react-bootstrap package.
 
 # 009 Testing code produced by the framework
 
