@@ -35,6 +35,7 @@ We choose VSCode as it provides all the features that we need and provides the b
 - [Debugger for Firefox](https://marketplace.visualstudio.com/items?itemName=firefox-devtools.vscode-firefox-debug)
 - [Debugger for Chrome](https://marketplace.visualstudio.com/items?itemName=msjsdiag.debugger-for-chrome)
 - [Drawio](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
+- [EsLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 
 ## Other tools
 - [draw.io](draw.io) (class and flow diagrams)
