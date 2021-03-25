@@ -1,3 +1,9 @@
+# General
+
+We are following the Airbnb Javascript and React style Guides. This means you have to fix the lining issues when you add or change code in the repository.
+
+Here are also others guidelines :
+
 # Components
 
 A component must be declared in a file (only one by file).
