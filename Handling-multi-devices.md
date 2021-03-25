@@ -18,19 +18,19 @@ const MyComponent = () => {
 ```
 Using a Hook is necessary, as we want the component to dynamically change when the device's resolution changes. If we didn't use a hook in this example, the "width" variable would only be set the first time the component is rendered.
 
-To make the login reusable and to avoid rewriting the same logic multiple times, we can write a custom hook:
+To make the code reusable and to avoid rewriting the same logic multiple times, we can write a custom hook:
 ```js
 const useViewport = () => {
   const mobileMaxWidth = 620;
+  const [isLandscape, setIsLandscape] = React.useState(window.innerWidth > window.innerHeight);
   const [width, setWidth] = React.useState(window.innerWidth);
   const [isMobile, setIsMobile] = React.useState(window.innerWidth < mobileMaxWidth);
-  const [isLandscape, setIsLandscape] = React.useState(window.innerWidth > window.innerHeight);
 
   React.useEffect(() => {
     const handleWindowResize = () => { 
+      setIsLandscape(window.innerWidth > window.innerHeight);
       setWidth(window.innerWidth);
       setIsMobile(window.innerWidth < mobileMaxWidth);
-      setIsLandscape(window.innerWidth > window.innerHeight);
     }
     window.addEventListener("resize", handleWindowResize);
     return () => window.removeEventListener("resize", handleWindowResize);
@@ -61,7 +61,7 @@ renderContent = () => {
     else if(isTablet) {
         return <div> ... tablet content ...</div>
     } 
-    else {
+    else if(isDesktop) {
         return <div> ... wide screen content ... </div>
     }
 }
