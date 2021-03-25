@@ -22,28 +22,33 @@ To make the code reusable and to avoid rewriting the same logic multiple times, 
 ```js
 const useViewport = () => {
   const mobileMaxWidth = 620;
+  const tabletteMaxWidth = 1024;
   const [isLandscape, setIsLandscape] = React.useState(window.innerWidth > window.innerHeight);
   const [width, setWidth] = React.useState(window.innerWidth);
   const [isMobile, setIsMobile] = React.useState(window.innerWidth < mobileMaxWidth);
+  const [isTablette, setIsTablette] = React.useState(window.innerWidth < tabletteMaxWidth && !isMobile);
+  const [isDesktop, setIsDesktop] = React.useState(!isMobile && !isTablette);
 
   React.useEffect(() => {
     const handleWindowResize = () => { 
       setIsLandscape(window.innerWidth > window.innerHeight);
       setWidth(window.innerWidth);
       setIsMobile(window.innerWidth < mobileMaxWidth);
+      setIsTablette(window.innerWidth < tabletteMaxWidth && !isMobile);
+      setIsDesktop(!isMobile && !isTablette);
     }
     window.addEventListener("resize", handleWindowResize);
     return () => window.removeEventListener("resize", handleWindowResize);
   }, []);
 
   // Return our props so we can use them in our components
-  return { width, isMobile, isLandscape };
+  return { width, isMobile, isTablette, isDesktop, isLandscape };
 }
 ```
 Then we can use the props provided by our custom Hook:
 ```js
 const MyComponent = () => {
-  const { width, isMobile, isLandscape } = useViewport();
+  const { isMobile } = useViewport();
 
   return isMobile ? <MobileComponent /> : <DesktopComponent />;
 }
@@ -69,9 +74,9 @@ renderContent = () => {
 ```
 Alternatively, it also exposes multiple elements which only render their content for a specific device type.
 ```html
-<BrowserView>
-    <h1> This is rendered only in browser </h1>
-</BrowserView>
+<DesktopView>
+    <h1> This is rendered only in desktop </h1>
+</DesktopView>
 <MobileOnlyView>
     <h1> This is rendered only on mobile</h1>
 </MobileOnlyView>
