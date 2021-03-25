@@ -8,11 +8,15 @@ The component must be a React Function Component if it isn't coming from a libra
 
 The component styling must be defined in a .css file with the same name as the component file.
 
+The component file must start with an uppercase letter.
+
 # Pages
 
 A page component must be declared in a file (only one by file)
 
-A page component must be in the `/src/pages` directory
+A page component must be in the `/src/pages` directory.
+
+The page file must start with an uppercase letter.
 
 # Assets
 
