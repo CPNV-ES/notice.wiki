@@ -1,0 +1,86 @@
+# Handling multi-devices
+## With React Hooks
+
+One way to handle multiple devices is using React Hooks. 
+```js
+const MyComponent = () => {
+  // State declared with hook
+  const [width, setWidth] = React.useState(window.innerWidth);
+  const mobileMaxWidth = 620;
+
+  React.useEffect(() => {
+    // Updates the state's value on window resize
+    window.addEventListener("resize", () => setWidth(window.innerWidth));
+  }, []);
+
+  return width < mobileMaxWidth ? <MobileComponent /> : <DesktopComponent />;
+}
+```
+Using a Hook is necessary, as we want the component to dynamically change when the device's resolution changes. If we didn't use a hook in this example, the "width" variable would only be set the first time the component is rendered.
+
+To make the login reusable and to avoid rewriting the same logic multiple times, we can write a custom hook:
+```js
+const useViewport = () => {
+  const mobileMaxWidth = 620;
+  const [width, setWidth] = React.useState(window.innerWidth);
+  const [isMobile, setIsMobile] = React.useState(window.innerWidth < mobileMaxWidth);
+  const [isLandscape, setIsLandscape] = React.useState(window.innerWidth > window.innerHeight);
+
+  React.useEffect(() => {
+    const handleWindowResize = () => { 
+      setWidth(window.innerWidth);
+      setIsMobile(window.innerWidth < mobileMaxWidth);
+      setIsLandscape(window.innerWidth > window.innerHeight);
+    }
+    window.addEventListener("resize", handleWindowResize);
+    return () => window.removeEventListener("resize", handleWindowResize);
+  }, []);
+
+  // Return our props so we can use them in our components
+  return { width, isMobile, isLandscape };
+}
+```
+Then we can use the props provided by our custom Hook:
+```js
+const MyComponent = () => {
+  const { width, isMobile, isLandscape } = useViewport();
+
+  return isMobile ? <MobileComponent /> : <DesktopComponent />;
+}
+```
+
+## With react-device-detect
+[react-device-detect](https://www.npmjs.com/package/react-device-detect) provides multiple ways to handle multiple devices. 
+
+The first one is similar to using Hooks: it provides props to detect the current device type, which then allows to render specific elements depending on the device.
+```js
+renderContent = () => {
+    if (isMobileOnly) {
+        return <div> ... mobile content ...</div>
+    }
+    else if(isTablet) {
+        return <div> ... tablet content ...</div>
+    } 
+    else {
+        return <div> ... wide screen content ... </div>
+    }
+}
+
+```
+Alternatively, it also exposes multiple elements which only render their content for a specific device type.
+```html
+<BrowserView>
+    <h1> This is rendered only in browser </h1>
+</BrowserView>
+<MobileOnlyView>
+    <h1> This is rendered only on mobile</h1>
+</MobileOnlyView>
+<TabletView>
+    <h1> This is rendered only on tablet </h1>
+</TabletView>
+<MobileView>
+    <h1> This is rendered on mobile AND tablet </h1>
+</MobileView>
+```
+
+The package also allows to detect the device orientation with the `isPortrait` and `isLandscape` props.
